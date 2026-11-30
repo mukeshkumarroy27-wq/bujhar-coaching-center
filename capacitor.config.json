@@ -1,1 +1,7 @@
 
+{
+  "appId": "com.bujhar.coachingcenter",
+  "appName": "Bujhar coaching center",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
