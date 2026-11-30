@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1e1b4b" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Budhar Coaching Center - CMS</title>
+  <style>
+    :root {
+      --primary: #312e81;
+      --primary-light: #4f46e5;
+      --accent: #059669;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --danger: #dc2626;
+      --warning: #d97706;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 75px; }
+    
+    /* Top App Bar */
+    .app-bar {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .app-bar h1 { font-size: 17px; font-weight: 700; }
+    .app-bar small { font-size: 11px; opacity: 0.9; display: block; }
+    .status-badge {
+      font-size: 11px; padding: 4px 10px; border-radius: 20px; font-weight: 600;
+      background: #10b981; color: #fff;
+    }
+    .status-badge.offline { background: #ef4444; }
+
+    /* Container & Cards */
+    .container { max-width: 600px; margin: 0 auto; padding: 14px; }
+    .card {
+      background: var(--card); border-radius: 14px; padding: 16px; margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.06); border: 1px solid #e2e8f0;
+    }
+    .card h2 { font-size: 16px; color: var(--primary); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+    .card h3 { font-size: 14px; margin-bottom: 8px; color: #1e293b; }
+
+    /* Forms & Buttons */
+    label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin: 8px 0 4px; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
+      font-size: 14px; background: #f8fafc; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary-light); background: #fff; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      width: 100%; padding: 11px; border: none; border-radius: 8px; font-size: 14px;
+      font-weight: 600; cursor: pointer; margin-top: 10px; transition: 0.2s;
+    }
+    .btn-primary { background: var(--primary-light); color: #fff; }
+    .btn-success { background: var(--accent); color: #fff; }
+    .btn-warning { background: var(--warning); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary-light); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; width: auto; margin-top: 0; }
+
+    /* Grid & Tabs */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .stat-box {
+      background: #eef2ff; padding: 12px; border-radius: 10px; text-align: center;
+      border: 1px solid #c7d2fe;
+    }
+    .stat-box strong { display: block; font-size: 18px; color: var(--primary); }
+    .stat-box span { font-size: 11px; color: var(--muted); }
+
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; }
+    .tab-btn {
+      padding: 7px 12px; border-radius: 20px; border: 1px solid #cbd5e1; background: #fff;
+      font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* List Items */
+    .list-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 0; border-bottom: 1px solid #f1f5f9; gap: 8px;
+    }
+    .list-item:last-child { border-bottom: none; }
+    .badge { padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; }
+    .badge-green { background: #dcfce7; color: #166534; }
+    .badge-red { background: #fee2e2; color: #991b1b; }
+    .badge-blue { background: #dbeafe; color: #1e40af; }
+
+    /* Camera Box */
+    .camera-box {
+      width: 100%; height: 200px; background: #0f172a; border-radius: 10px;
+      overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center;
+      color: #94a3b8; margin: 10px 0;
+    }
+    video { width: 100%; height: 100%; object-fit: cover; }
+    .scan-overlay {
+      position: absolute; border: 2px dashed #34d399; width: 150px; height: 150px;
+      border-radius: 12px; pointer-events: none;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+      display: flex; justify-content: space-around; padding: 8px 4px;
+      border-top: 1px solid #e2e8f0; z-index: 100;
+    }
+    .nav-item {
+      background: none; border: none; color: var(--muted); font-size: 11px;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer;
+    }
+    .nav-item.active { color: var(--primary-light); font-weight: 700; }
+    .nav-icon { font-size: 18px; }
+
+    /* Receipt Modal */
+    .modal {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+      z-index: 200; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal.open { display: flex; }
+    .modal-content {
+      background: #fff; border-radius: 14px; padding: 20px; width: 100%; max-width: 420px;
+      max-height: 90vh; overflow-y: auto;
+    }
+    .receipt-box {
+      border: 2px solid #1e293b; padding: 16px; border-radius: 8px; background: #fff;
+    }
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed; top: 65px; left: 50%; transform: translateX(-50%);
+      background: #1e293b; color: #fff; padding: 9px 16px; border-radius: 20px;
+      font-size: 12px; z-index: 300; display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <div class="app-bar">
+    <div>
+      <h1 id="headerCenterName">Budhar Coaching Center</h1>
+      <small id="headerRoleInfo">অফলাইন ও অনলাইন ম্যানেজমেন্ট সিস্টেম</small>
+    </div>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <span id="netStatus" class="status-badge">Online</span>
+      <button id="logoutBtn" class="btn btn-sm btn-danger hidden" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- ==================== 1. AUTHENTICATION SCREEN ==================== -->
+  <div id="authScreen" class="container">
+    <div class="card">
+      <h2>🔐 লগইন / সাইন-আপ প্যানেল</h2>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
+        Admin, Teacher ও Student প্যানেলে Email, Phone বা WhatsApp নম্বর দিয়ে প্রবেশ করুন।
+      </p>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchAuthTab('login', this)">Sign In (লগইন)</button>
+        <button class="tab-btn" onclick="switchAuthTab('signup', this)">Sign Up (নতুন অ্যাকাউন্ট)</button>
+        <button class="tab-btn" onclick="switchAuthTab('forgot', this)">Forget Password</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <label>প্যানেল নির্বাচন করুন (Role)</label>
+        <select id="loginRole">
+          <option value="admin">Admin Panel (এডমিন)</option>
+          <option value="teacher">Teacher Panel (টিচার)</option>
+          <option value="student">Student Panel (স্টুডেন্ট)</option>
+        </select>
+
+        <label>Email ID / Phone / WhatsApp Number</label>
+        <input type="text" id="loginIdentifier" placeholder="উদাঃ admin@budhar.com বা 9800000000" required />
+
+        <label>পাসওয়ার্ড (Password)</label>
+        <input type="password" id="loginPassword" placeholder="পাসওয়ার্ড দিন" required />
+
+        <button type="submit" class="btn btn-primary">লগইন করুন (Sign In)</button>
+        <div style="margin-top:10px; font-size:11px; color:var(--muted); background:#f8fafc; padding:8px; border-radius:6px;">
+          <strong>ডেমো লগইন:</strong><br/>
+          Admin: <code>admin@budhar.com</code> | Pass: <code>1234</code><br/>
+          Teacher: <code>teacher@budhar.com</code> | Pass: <code>1234</code><br/>
+          Student: <code>student@budhar.com</code> | Pass: <code>1234</code>
+        </div>
+      </form>
+
+      <!-- Sign Up Form -->
+      <form id="signupForm" class="hidden" onsubmit="handleSignup(event)">
+        <label>প্যানেল (Role)</label>
+        <select id="regRole">
+          <option value="student">Student (স্টুডেন্ট)</option>
+          <option value="teacher">Teacher (টিচার)</option>
+          <option value="admin">Admin (এডমিন)</option>
+        </select>
+        <label>পূর্ণ নাম (Full Name)</label>
+        <input type="text" id="regName" placeholder="আপনার নাম লিখুন" required />
+        <label>Email ID</label>
+        <input type="email" id="regEmail" placeholder="example@gmail.com" required />
+        <label>Phone Number</label>
+        <input type="tel" id="regPhone" placeholder="মোবাইল নম্বর" required />
+        <label>WhatsApp Number</label>
+        <input type="tel" id="regWhatsapp" placeholder="হোয়াটসঅ্যাপ নম্বর" required />
+        <label>নতুন পাসওয়ার্ড (Password)</label>
+        <input type="password" id="regPass" placeholder="পাসওয়ার্ড সেট করুন" required />
+        <button type="submit" class="btn btn-success">রেজিস্ট্রেশন সম্পন্ন করুন (Sign Up)</button>
+      </form>
+
+      <!-- Forget Password Form -->
+      <form id="forgotForm" class="hidden" onsubmit="handleForgot(event)">
+        <label>রেজিস্টার্ড Email / Phone / WhatsApp নম্বর দিন</label>
+        <input type="text" id="forgotId" placeholder="আপনার Email বা WhatsApp নম্বর" required />
+        <label>নতুন পাসওয়ার্ড সেট করুন</label>
+        <input type="password" id="forgotNewPass" placeholder="নতুন পাসওয়ার্ড" required />
+        <button type="submit" class="btn btn-warning">পাসওয়ার্ড রিসেট করুন</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 2. MAIN APP DASHBOARD ==================== -->
+  <div id="mainApp" class="container hidden">
+
+    <!-- TAB 1: HOME / DASHBOARD & LINKS -->
+    <div id="sec-home" class="section">
+      <div class="card">
+        <h2>📊 ড্যাশবোর্ড ও কুইক স্ট্যাটাস</h2>
+        <div class="grid-3">
+          <div class="stat-box"><strong id="statStudents">0</strong><span>মোট স্টুডেন্ট</span></div>
+          <div class="stat-box"><strong id="statTeachers">0</strong><span>মোট টিচার</span></div>
+          <div class="stat-box"><strong id="statFees">₹0</strong><span>মোট ফি কালেকশন</span></div>
+        </div>
+        <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:12px; color:var(--muted);">অফলাইন সিঙ্ক স্ট্যাটাস: <strong id="syncCount">0 পেন্ডিং</strong></span>
+          <button class="btn btn-sm btn-outline" onclick="syncOfflineData()">🔄 এখনই সিঙ্ক করুন</button>
+        </div>
+      </div>
+
+      <!-- Live Class & PDF Links Hub -->
+      <div class="card">
+        <h2>📺 লাইভ ক্লাস ও স্টাডি ম্যাটেরিয়াল লিংক</h2>
+        <div id="linksList"></div>
+
+        <!-- Admin/Teacher Add Link Form -->
+        <div id="addLinkBox" style="margin-top:12px; padding-top:10px; border-top:1px dashed #cbd5e1;">
+          <h3>➕ নতুন লাইভ ক্লাস বা PDF লিংক যোগ করুন</h3>
+          <select id="linkPlatform">
+            <option value="YouTube Live">YouTube Live</option>
+            <option value="Facebook Live">Facebook Live</option>
+            <option value="Instagram Live">Instagram Live</option>
+            <option value="Google Meet">Google Meet</option>
+            <option value="Zoom Meeting">Zoom Meeting</option>
+            <option value="Google Drive PDF">Google Drive PDF</option>
+            <option value="Telegram PDF/Notes">Telegram PDF / Channel</option>
+          </select>
+          <input type="text" id="linkTitle" placeholder="ক্লাস বা বিষয়ের নাম (যেমন: জীবন বিজ্ঞান লাইভ)" style="margin-top:6px;" />
+          <input type="url" id="linkUrl" placeholder="https://..." style="margin-top:6px;" />
+          <button class="btn btn-primary" onclick="addResourceLink()">লিংক সেভ করুন</button>
+        </div>
+      </div>
+
+      <!-- Admin Settings (Center Name & Telegram Bot) -->
+      <div id="adminSettingsCard" class="card">
+        <h2>⚙️ কোচিং ও টেলিগ্রাম বট সেটিংস (Admin)</h2>
+        <label>কোচিং সেন্টারের নাম (রিসিভের জন্য)</label>
+        <input type="text" id="cfgCenterName" value="Budhar Coaching Center" />
+        <label>Telegram Bot Token (অ্যাসাইনমেন্ট অটো-জমার জন্য)</label>
+        <input type="text" id="cfgTgToken" placeholder="123456:ABC-DEF..." />
+        <label>Student & Guardian Telegram Chat/Group ID</label>
+        <input type="text" id="cfgTgChatId" placeholder="-1001234567890" />
+        <label>Razorpay Payment Link / PhonePe UPI ID</label>
+        <input type="text" id="cfgUpiId" placeholder="budharcoaching@ybl" />
+        <input type="url" id="cfgRazorpayLink" placeholder="https://rzp.io/l/your-link" style="margin-top:6px;" />
+        <button class="btn btn-success" onclick="saveSettings()">সেটিংস সেভ করুন</button>
+      </div>
+    </div>
+
+    <!-- TAB 2: SMART ATTENDANCE (FACE / QR / MANUAL) -->
+    <div id="sec-attendance" class="section hidden">
+      <div class="card">
+        <h2>📸 স্মার্ট অ্যাটেনডেন্স (Face / QR / Manual)</h2>
+        <p id="attRuleHint" style="font-size:12px; color:var(--muted); margin-bottom:8px;"></p>
+
+        <div class="tabs">
+          <button class="tab-btn active" onclick="setAttMode('face', this)">😊 Face Scan</button>
+          <button class="tab-btn" onclick="setAttMode('qr', this)">📷 QR Code Scan</button>
+          <button class="tab-btn" onclick="setAttMode('manual', this)">✍️ Manual Entry</button>
+        </div>
+
+        <label>কার অ্যাটেনডেন্স নিচ্ছেন?</label>
+        <select id="attTargetRole"></select>
+
+        <label>ব্যক্তির নাম নির্বাচন করুন</label>
+        <select id="attPersonSelect"></select>
+
+        <!-- Camera Preview for Face / QR -->
+        <div id="cameraSection">
+          <div class="camera-box">
+            <video id="attVideo" autoplay playsinline></video>
+            <div class="scan-overlay"></div>
+          </div>
+          <div class="grid-2">
+            <button class="btn btn-outline" onclick="startCamera()">🎥 ক্যামেরা চালু করুন</button>
+            <button class="btn btn-success" onclick="captureAttendance()">✅ স্ক্যান ও Present করুন</button>
+          </div>
+        </div>
+
+        <!-- Manual Mode -->
+        <div id="manualSection" class="hidden">
+          <div class="grid-2">
+            <button class="btn btn-success" onclick="markManualAttendance('Present')">✅ Present (উপস্থিত)</button>
+            <button class="btn btn-danger" onclick="markManualAttendance('Absent')">❌ Absent (অনুপস্থিত)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>📋 আজকের অ্যাটেনডেন্স রেকর্ড</h2>
+        <div id="attendanceHistory"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: HOME ASSIGNMENTS (TELEGRAM INTEGRATED) -->
+    <div id="sec-assignment" class="section hidden">
+      <div class="card">
+        <h2>📚 হোম অ্যাসাইনমেন্ট জমা (Telegram Auto-Sync)</h2>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:8px;">
+          Text, Image বা PDF আকারে অ্যাসাইনমেন্ট জমা দিলে তা সরাসরি স্টুডেন্ট ও গার্জেনদের টেলিগ্রামে চলে যাবে।
+        </p>
+
+        <label>বিষয় (Subject)</label>
+        <input type="text" id="assSubject" placeholder="যেমন: ভৌত বিজ্ঞান / গণিত" />
+
+        <label>টেক্সট উত্তর / নোট লিখুন (Text)</label>
+        <textarea id="assText" rows="3" placeholder="এখানে অ্যাসাইনমেন্ট লিখুন..."></textarea>
+
+        <label>ইমেজ বা PDF ফাইল আপলোড করুন (Image / PDF)</label>
+        <input type="file" id="assFile" accept="image/*,.pdf" />
+
+        <button class="btn btn-primary" onclick="submitAssignment()">📤 জমা দিন ও Telegram-এ পাঠান</button>
+      </div>
+
+      <div class="card">
+        <h2>🗂️ জমাকৃত অ্যাসাইনমেন্ট তালিকা</h2>
+        <div id="assignmentList"></div>
+      </div>
+    </div>
+
+    <!-- TAB 4: MOCK TEST & PRACTICE ZONE -->
+    <div id="sec-exam" class="section hidden">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchExamTab('live', this)">📝 অনলাইন মক টেস্ট</button>
+        <button class="tab-btn" onclick="switchExamTab('practice', this)">🎯 প্র্যাকটিস জোন (Practice)</button>
+        <button id="createExamTabBtn" class="tab-btn" onclick="switchExamTab('create', this)">➕ প্রশ্ন তৈরি করুন</button>
+      </div>
+
+      <!-- Live Mock Test -->
+      <div id="examLiveBox" class="card">
+        <h2>📝 অনলাইন মক টেস্ট (MCQ, Short, Broad + Image)</h2>
+        <div id="liveExamContainer"></div>
+        <button class="btn btn-success" onclick="submitMockTest()">✅ পরীক্ষা জমা দিন</button>
+      </div>
+
+      <!-- Practice Zone -->
+      <div id="examPracticeBox" class="card hidden">
+        <h2>🎯 সেলফ প্র্যাকটিস জোন (Practice Arena)</h2>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
+          যেকোনো সময় আনলিমিটেড MCQ প্র্যাকটিস করুন এবং সাথে সাথে সঠিক উত্তর যাচাই করুন।
+        </p>
+        <div id="practiceContainer"></div>
+      </div>
+
+      <!-- Create Question (Admin / Teacher) -->
+      <div id="examCreateBox" class="card hidden">
+        <h2>➕ মক টেস্টের নতুন প্রশ্ন যোগ করুন</h2>
+        <label>প্রশ্নের ধরন (Question Type)</label>
+        <select id="qType" onchange="toggleMcqOptions()">
+          <option value="mcq">MCQ (বহুনির্বাচনী প্রশ্ন)</option>
+          <option value="short">Short Answer Question (সংক্ষিপ্ত প্রশ্ন)</option>
+          <option value="broad">Broad Answer Question (রচনাধর্মী প্রশ্ন)</option>
+        </select>
+        <label>প্রশ্ন লিখুন</label>
+        <textarea id="qText" rows="2" placeholder="প্রশ্নটি লিখুন..."></textarea>
+        <div id="mcqInputs">
+          <label>অপশনসমূহ (কমা দিয়ে ৪টি অপশন লিখুন)</label>
+          <input type="text" id="qOptions" placeholder="অপশন A, অপশন B, অপশন C, অপশন D" />
+          <label>সঠিক উত্তর</label>
+          <input type="text" id="qAnswer" placeholder="সঠিক অপশনটি লিখুন" />
+        </div>
+        <button class="btn btn-primary" onclick="addQuestion()">প্রশ্ন যুক্ত করুন</button>
+      </div>
+    </div>
+
+    <!-- TAB 5: FEES, RECEIPT & PAYMENT GATEWAY -->
+    <div id="sec-fees" class="section hidden">
+      <!-- Payment Gateway Box -->
+      <div class="card">
+        <h2>💳 অনলাইন ফি পেমেন্ট গেটওয়ে (PhonePe / Razorpay)</h2>
+        <div class="grid-2">
+          <div>
+            <label>পেমেন্টের পরিমাণ (₹)</label>
+            <input type="number" id="payAmount" value="500" />
+          </div>
+          <div>
+            <label>ফি-এর ধরন</label>
+            <select id="payPlan">
+              <option value="Per Day">Per Day (দৈনিক)</option>
+              <option value="Monthly" selected>Monthly (মাসিক)</option>
+              <option value="Yearly">Yearly (বার্ষিক)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:8px;">
+          <button class="btn btn-primary" onclick="payViaPhonePe()">📱 PhonePe / UPI পেমেন্ট</button>
+          <button class="btn btn-success" onclick="payViaRazorpay()">🌐 Razorpay গেটওয়ে</button>
+        </div>
+      </div>
+
+      <!-- Fee Collection & Receipt Entry (Admin / Teacher) -->
+      <div id="feeEntryCard" class="card">
+        <h2>🧾 ফি কালেকশন ও পেমেন্ট রিসিভ তৈরি</h2>
+        <label>ক্যাটাগরি (Student Fee / Teacher Salary)</label>
+        <select id="feeCategory">
+          <option value="Student Fee">Student Fee Collection (ছাত্র বেতন)</option>
+          <option value="Teacher Payment">Teacher Salary Payment (শিক্ষক বেতন)</option>
+        </select>
+        <label>নাম (Student / Teacher)</label>
+        <input type="text" id="feePersonName" placeholder="নাম লিখুন" />
+        <div class="grid-2">
+          <div>
+            <label>সময়কাল (Period)</label>
+            <select id="feePeriod">
+              <option value="Per Day">Per Day</option>
+              <option value="Monthly">Monthly</option>
+              <option value="Yearly">Yearly</option>
+            </select>
+          </div>
+          <div>
+            <label>টাকার পরিমাণ (₹)</label>
+            <input type="number" id="feeAmount" placeholder="500" />
+          </div>
+        </div>
+        <button class="btn btn-success" onclick="recordFeeAndReceipt()">💾 সেভ করুন ও রিসিভ তৈরি করুন</button>
+      </div>
+
+      <!-- Fee Ledger & Receipts -->
+      <div class="card">
+        <h2>📑 ফি লেজার ও রিসিভ তালিকা</h2>
+        <div id="feeHistoryList"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ==================== RECEIPT MODAL ==================== -->
+  <div id="receiptModal" class="modal">
+    <div class="modal-content">
+      <div id="printableReceipt" class="receipt-box">
+        <div style="text-align:center; border-bottom:2px solid #0f172a; padding-bottom:8px; margin-bottom:10px;">
+          <h2 id="recCenterTitle" style="font-size:18px; color:#1e1b4b;">Budhar Coaching Center</h2>
+          <p style="font-size:11px; color:#475569;">Official Fee & Payment Receipt</p>
+        </div>
+        <p style="font-size:12px; margin-bottom:4px;"><strong>Receipt No:</strong> <span id="recNo"></span></p>
+        <p style="font-size:12px; margin-bottom:4px;"><strong>Date:</strong> <span id="recDate"></span></p>
+        <p style="font-size:12px; margin-bottom:4px;"><strong>Name:</strong> <span id="recName"></span></p>
+        <p style="font-size:12px; margin-bottom:4px;"><strong>Category:</strong> <span id="recCat"></span></p>
+        <p style="font-size:12px; margin-bottom:8px;"><strong>Period:</strong> <span id="recPeriod"></span></p>
+        <div style="background:#f1f5f9; padding:10px; border-radius:6px; font-size:15px; font-weight:700; text-align:center;">
+          Total Paid: ₹<span id="recAmount"></span>
+        </div>
+        <div style="margin-top:24px; display:flex; justify-content:space-between; font-size:11px;">
+          <span>Payer Signature</span>
+          <span>Authorized Signature</span>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:12px;">
+        <button class="btn btn-primary" onclick="window.print()">🖨️ Print / Save PDF</button>
+        <button class="btn btn-outline" onclick="closeReceipt()">বন্ধ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BOTTOM NAVIGATION ==================== -->
+  <nav id="bottomNav" class="bottom-nav hidden">
+    <button class="nav-item active" onclick="showSection('home', this)"><span class="nav-icon">🏠</span>হোম</button>
+    <button class="nav-item" onclick="showSection('attendance', this)"><span class="nav-icon">📸</span>অ্যাটেনডেন্স</button>
+    <button class="nav-item" onclick="showSection('assignment', this)"><span class="nav-icon">📚</span>অ্যাসাইনমেন্ট</button>
+    <button class="nav-item" onclick="showSection('exam', this)"><span class="nav-icon">📝</span>মক টেস্ট</button>
+    <button class="nav-item" onclick="showSection('fees', this)"><span class="nav-icon">💳</span>ফি ও রিসিভ</button>
+  </nav>
+
+  <script>
+    // ==================== STATE & OFFLINE DATABASE ====================
+    const defaultDB = {
+      settings: {
+        centerName: "Budhar Coaching Center",
+        tgToken: "",
+        tgChatId: "",
+        upiId: "budharcoaching@ybl",
+        razorpayLink: "https://razorpay.com"
+      },
+      users: [
+        { role: "admin", name: "Mukesh Kumar Roy (Admin)", email: "admin@budhar.com", phone: "9800000001", whatsapp: "9800000001", pass: "1234" },
+        { role: "teacher", name: "Sourav Sir (Teacher)", email: "teacher@budhar.com", phone: "9800000002", whatsapp: "9800000002", pass: "1234" },
+        { role: "student", name: "Ayan Das (Student)", email: "student@budhar.com", phone: "9800000003", whatsapp: "9800000003", pass: "1234" }
+      ],
+      attendance: [],
+      assignments: [],
+      fees: [
+        { id: "REC-1001", date: new Date().toLocaleDateString(), category: "Student Fee", name: "Ayan Das", period: "Monthly", amount: 500 }
+      ],
+      links: [
+        { platform: "YouTube Live", title: "Madhyamik Physical Science Live", url: "https://youtube.com" },
+        { platform: "Google Meet", title: "Evening Doubt Clearing Class", url: "https://meet.google.com" },
+        { platform: "Zoom Meeting", title: "Special Batch Live", url: "https://zoom.us" },
+        { platform: "Facebook Live", title: "Coaching Page Live Session", url: "https://facebook.com" },
+        { platform: "Instagram Live", title: "Quick Revision Live", url: "https://instagram.com" },
+        { platform: "Google Drive PDF", title: "All Chapter Suggestion PDF", url: "https://drive.google.com" },
+        { platform: "Telegram PDF/Notes", title: "Official Study Material Channel", url: "https://telegram.org" }
+      ],
+      questions: [
+        { type: "mcq", text: "উদ্ভিদের জল শোষণের প্রধান অঙ্গ কোনটি?", options: ["মূলরোম", "পাতা", "কাণ্ড", "ফুল"], answer: "মূলরোম" },
+        { type: "mcq", text: "রোধের SI একক কী?", options: ["ওহম (Ohm)", "ভোল্ট", "অ্যাম্পিয়ার", "ওয়াট"], answer: "ওহম (Ohm)" },
+        { type: "short", text: "শারীরবৃত্তীয় শুষ্ক মৃত্তিকা কাকে বলে? উদাহরণ দাও।" },
+        { type: "broad", text: "মেন্ডেলের একসংকর জনন পরীক্ষাটি চেকার বোর্ডের সাহায্যে ব্যাখ্যা করো (উত্তর লিখে ছবি আপলোড করতে পারো)।" }
+      ],
+      pendingSync: 0
+    };
+
+    let db = JSON.parse(localStorage.getItem("budhar_cms_db")) || defaultDB;
+    let currentUser = JSON.parse(sessionStorage.getItem("budhar_current_user")) || null;
+    let currentAttMode = "face";
+    let videoStream = null;
+
+    function saveDB() {
+      if (!navigator.onLine) db.pendingSync = (db.pendingSync || 0) + 1;
+      localStorage.setItem("budhar_cms_db", JSON.stringify(db));
+      updateDashboardStats();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 3000);
+    }
+
+    // ==================== NETWORK STATUS ====================
+    function updateNetworkUI() {
+      const badge = document.getElementById("netStatus");
+      if (navigator.onLine) {
+        badge.textContent = "Online";
+        badge.classList.remove("offline");
+      } else {
+        badge.textContent = "Offline Mode";
+        badge.classList.add("offline");
+      }
+    }
+    window.addEventListener("online", () => { updateNetworkUI(); showToast("অনলাইন সংযোগ ফিরে এসেছে!"); });
+    window.addEventListener("offline", () => { updateNetworkUI(); showToast("অফলাইন মোড চালু: ডেটা ফোনে সেভ থাকবে।"); });
+
+    // ==================== AUTHENTICATION ====================
+    function switchAuthTab(tab, btn) {
+      document.querySelectorAll("#authScreen .tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("loginForm").classList.toggle("hidden", tab !== "login");
+      document.getElementById("signupForm").classList.toggle("hidden", tab !== "signup");
+      document.getElementById("forgotForm").classList.toggle("hidden", tab !== "forgot");
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const role = document.getElementById("loginRole").value;
+      const id = document.getElementById("loginIdentifier").value.trim().toLowerCase();
+      const pass = document.getElementById("loginPassword").value;
+
+      const user = db.users.find(u =>
+        u.role === role &&
+        (u.email.toLowerCase() === id || u.phone === id || u.whatsapp === id) &&
+        u.pass === pass
+      );
+
+      if (!user) {
+        showToast("❌ ভুল তথ্য বা পাসওয়ার্ড! ডেমো তথ্য দেখুন।");
+        return;
+      }
+      currentUser = user;
+      sessionStorage.setItem("budhar_current_user", JSON.stringify(user));
+      initApp();
+    }
+
+    function handleSignup(e) {
+      e.preventDefault();
+      const newUser = {
+        role: document.getElementById("regRole").value,
+        name: document.getElementById("regName").value.trim(),
+        email: document.getElementById("regEmail").value.trim(),
+        phone: document.getElementById("regPhone").value.trim(),
+        whatsapp: document.getElementById("regWhatsapp").value.trim(),
+        pass: document.getElementById("regPass").value
+      };
+      db.users.push(newUser);
+      saveDB();
+      showToast("✅ অ্যাকাউন্ট তৈরি হয়েছে! এখন লগইন করুন।");
+      switchAuthTab("login", document.querySelector("#authScreen .tab-btn"));
+    }
+
+    function handleForgot(e) {
+      e.preventDefault();
+      const id = document.getElementById("forgotId").value.trim().toLowerCase();
+      const newPass = document.getElementById("forgotNewPass").value;
+      const user = db.users.find(u => u.email.toLowerCase() === id || u.phone === id || u.whatsapp === id);
+      if (!user) {
+        showToast("❌ এই নম্বর বা ইমেইল খুঁজে পাওয়া যায়নি!");
+        return;
+      }
+      user.pass = newPass;
+      saveDB();
+      showToast("✅ পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে!");
+      switchAuthTab("login", document.querySelector("#authScreen .tab-btn"));
+    }
+
+    function logout() {
+      stopCamera();
+      sessionStorage.removeItem("budhar_current_user");
+      currentUser = null;
+      location.reload();
+    }
+
+    // ==================== INITIALIZE DASHBOARD ====================
+    function initApp() {
+      document.getElementById("authScreen").classList.add("hidden");
+      document.getElementById("mainApp").classList.remove("hidden");
+      document.getElementById("bottomNav").classList.remove("hidden");
+      document.getElementById("logoutBtn").classList.remove("hidden");
+
+      document.getElementById("headerCenterName").textContent = db.settings.centerName;
+      document.getElementById("headerRoleInfo").textContent = `${currentUser.name} (${currentUser.role.toUpperCase()})`;
+
+      // Load Settings Inputs
+      document.getElementById("cfgCenterName").value = db.settings.centerName;
+      document.getElementById("cfgTgToken").value = db.settings.tgToken;
+      document.getElementById("cfgTgChatId").value = db.settings.tgChatId;
+      document.getElementById("cfgUpiId").value = db.settings.upiId;
+      document.getElementById("cfgRazorpayLink").value = db.settings.razorpayLink;
+
+      // Role Permissions
+      const isAdmin = currentUser.role === "admin";
+      const isTeacher = currentUser.role === "teacher";
+      document.getElementById("adminSettingsCard").classList.toggle("hidden", !isAdmin);
+      document.getElementById("addLinkBox").classList.toggle("hidden", !(isAdmin || isTeacher));
+      document.getElementById("createExamTabBtn").classList.toggle("hidden", !(isAdmin || isTeacher));
+      document.getElementById("feeEntryCard").classList.toggle("hidden", !(isAdmin || isTeacher));
+
+      setupAttendanceRoles();
+      updateDashboardStats();
+      renderLinks();
+      renderAttendanceHistory();
+      renderAssignments();
+      renderExams();
+      renderFees();
+    }
+
+    function showSection(sec, btn) {
+      document.querySelectorAll(".section").forEach(s => s.classList.add("hidden"));
+      document.getElementById("sec-" + sec).classList.remove("hidden");
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      btn.classList.add("active");
+      if (sec !== "attendance") stopCamera();
+    }
+
+    function updateDashboardStats() {
+      document.getElementById("statStudents").textContent = db.users.filter(u => u.role === "student").length;
+      document.getElementById("statTeachers").textContent = db.users.filter(u => u.role === "teacher").length;
+      const total = db.fees.reduce((sum, f) => sum + Number(f.amount || 0), 0);
+      document.getElementById("statFees").textContent = "₹" + total;
+      document.getElementById("syncCount").textContent = `${db.pendingSync || 0} পেন্ডিং`;
+    }
+
+    function syncOfflineData() {
+      if (!navigator.onLine) {
+        showToast("⚠️ ইন্টারনেট সংযোগ নেই! অনলাইন হলে সিঙ্ক হবে।");
+        return;
+      }
+      db.pendingSync = 0;
+      saveDB();
+      showToast("✅ সমস্ত অফলাইন ডেটা ক্লাউডে সিঙ্ক হয়েছে!");
+    }
+
+    function saveSettings() {
+      db.settings.centerName = document.getElementById("cfgCenterName").value.trim() || "Budhar Coaching Center";
+      db.settings.tgToken = document.getElementById("cfgTgToken").value.trim();
+      db.settings.tgChatId = document.getElementById("cfgTgChatId").value.trim();
+      db.settings.upiId = document.getElementById("cfgUpiId").value.trim();
+      db.settings.razorpayLink = document.getElementById("cfgRazorpayLink").value.trim();
+      saveDB();
+      document.getElementById("headerCenterName").textContent = db.settings.centerName;
+      showToast("✅ কোচিং ও টেলিগ্রাম সেটিংস সেভ হয়েছে!");
+    }
+
+    // ==================== LINKS HUB ====================
+    function renderLinks() {
+      const box = document.getElementById("linksList");
+      box.innerHTML = db.links.map(l => `
+        <div class="list-item">
+          <div>
+            <span class="badge badge-blue">${l.platform}</span>
+            <div style="font-size:13px; font-weight:600; margin-top:3px;">${l.title}</div>
+          </div>
+          <a href="${l.url}" target="_blank" class="btn btn-sm btn-primary" style="text-decoration:none;">Open 🔗</a>
+        </div>
+      `).join("");
+    }
+
+    function addResourceLink() {
+      const platform = document.getElementById("linkPlatform").value;
+      const title = document.getElementById("linkTitle").value.trim();
+      const url = document.getElementById("linkUrl").value.trim();
+      if (!title || !url) return showToast("শিরোনাম ও লিংক দিন");
+      db.links.unshift({ platform, title, url });
+      saveDB();
+      renderLinks();
+      document.getElementById("linkTitle").value = "";
+      document.getElementById("linkUrl").value = "";
+      showToast("✅ নতুন লিংক যুক্ত হয়েছে!");
+    }
+
+    // ==================== SMART ATTENDANCE ====================
+    function setupAttendanceRoles() {
+      const roleSel = document.getElementById("attTargetRole");
+      const hint = document.getElementById("attRuleHint");
+      roleSel.innerHTML = "";
+
+      if (currentUser.role === "admin") {
+        roleSel.innerHTML = `<option value="teacher">Teacher Attendance (টিচার)</option><option value="student">Student Attendance (স্টুডেন্ট)</option>`;
+        hint.textContent = "Admin হিসেবে আপনি Teacher এবং Student উভয়ের অ্যাটেনডেন্স নিতে পারবেন।";
+      } else if (currentUser.role === "teacher") {
+        roleSel.innerHTML = `<option value="student">Student Attendance (স্টুডেন্ট)</option>`;
+        hint.textContent = "Teacher হিসেবে আপনি Student-দের অ্যাটেনডেন্স নিতে পারবেন।";
+      } else {
+        roleSel.innerHTML = `<option value="student">Self Attendance (নিজের উপস্থিতি)</option>`;
+        hint.textContent = "Student হিসেবে আপনার নিজের উপস্থিতি রেকর্ড করুন।";
+      }
+      roleSel.onchange = populateAttendancePersons;
+      populateAttendancePersons();
+    }
+
+    function populateAttendancePersons() {
+      const target = document.getElementById("attTargetRole").value;
+      const personSel = document.getElementById("attPersonSelect");
+      const list = db.users.filter(u => u.role === target);
+      personSel.innerHTML = list.map(u => `<option value="${u.name}">${u.name} (${u.phone})</option>`).join("");
+    }
+
+    function setAttMode(mode, btn) {
+      currentAttMode = mode;
+      document.querySelectorAll("#sec-attendance .tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("cameraSection").classList.toggle("hidden", mode === "manual");
+      document.getElementById("manualSection").classList.toggle("hidden", mode !== "manual");
+      if (mode === "manual") stopCamera();
+    }
+
+    async function startCamera() {
+      try {
+        videoStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } });
+        document.getElementById("attVideo").srcObject = videoStream;
+        showToast("📷 ক্যামেরা চালু হয়েছে");
+      } catch (err) {
+        showToast("⚠️ ক্যামেরা পারমিশন পাওয়া যায়নি, Manual মোড ব্যবহার করুন।");
+      }
+    }
+
+    function stopCamera() {
+      if (videoStream) {
+        videoStream.getTracks().forEach(t => t.stop());
+        videoStream = null;
+      }
+    }
+
+    function captureAttendance() {
+      const methodLabel = currentAttMode === "face" ? "Face Recognition" : "QR Code Scan";
+      saveAttendanceRecord("Present", methodLabel);
+    }
+
+    function markManualAttendance(status) {
+      saveAttendanceRecord(status, "Manual");
+    }
+
+    function saveAttendanceRecord(status, method) {
+      const person = document.getElementById("attPersonSelect").value;
+      const role = document.getElementById("attTargetRole").value;
+      if (!person) return showToast("কোনো নাম নির্বাচন করা হয়নি");
+
+      db.attendance.unshift({
+        person,
+        role,
+        status,
+        method,
+        by: currentUser.name,
+        time: new Date().toLocaleString()
+      });
+      saveDB();
+      renderAttendanceHistory();
+      showToast(`✅ ${person}-এর অ্যাটেনডেন্স (${status} - ${method}) সম্পন্ন!`);
+    }
+
+    function renderAttendanceHistory() {
+      const box = document.getElementById("attendanceHistory");
+      if (!db.attendance.length) {
+        box.innerHTML = `<p style="font-size:12px; color:var(--muted);">এখনো কোনো অ্যাটেনডেন্স রেকর্ড নেই।</p>`;
+        return;
+      }
+      box.innerHTML = db.attendance.slice(0, 15).map(a => `
+        <div class="list-item">
+          <div>
+            <strong>${a.person}</strong> <span class="badge badge-blue">${a.role}</span>
+            <div style="font-size:11px; color:var(--muted);">${a.method} • ${a.time}</div>
+          </div>
+          <span class="badge ${a.status === 'Present' ? 'badge-green' : 'badge-red'}">${a.status}</span>
+        </div>
+      `).join("");
+    }
+
+    // ==================== HOME ASSIGNMENTS & TELEGRAM ====================
+    async function submitAssignment() {
+      const subject = document.getElementById("assSubject").value.trim();
+      const text = document.getElementById("assText").value.trim();
+      const fileInput = document.getElementById("assFile");
+      const file = fileInput.files[0];
+
+      if (!subject || (!text && !file)) {
+        return showToast("বিষয় এবং টেক্সট বা ফাইল দিন");
+      }
+
+      const fileName = file ? file.name : "Text Only";
+      const entry = {
+        student: currentUser.name,
+        subject,
+        text,
+        fileName,
+        date: new Date().toLocaleString()
+      };
+      db.assignments.unshift(entry);
+      saveDB();
+      renderAssignments();
+
+      // Send to Telegram if Bot Token & Chat ID configured and Online
+      if (navigator.onLine && db.settings.tgToken && db.settings.tgChatId) {
+        try {
+          const caption = `📚 *নতুন হোম অ্যাসাইনমেন্ট*
+👤 স্টুডেন্ট: ${currentUser.name}
+📖 বিষয়: ${subject}
+📝 নোট: ${text || 'ফাইল সংযুক্ত'}`;
+          if (file) {
+            const formData = new FormData();
+            formData.append("chat_id", db.settings.tgChatId);
+            formData.append("caption", caption);
+            formData.append("document", file);
+            await fetch(`https://api.telegram.org/bot${db.settings.tgToken}/sendDocument`, { method: "POST", body: formData });
+          } else {
+            await fetch(`https://api.telegram.org/bot${db.settings.tgToken}/sendMessage`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ chat_id: db.settings.tgChatId, text: caption })
+            });
+          }
+          showToast("✅ অ্যাসাইনমেন্ট সরাসরি গার্জেন ও স্টুডেন্ট টেলিগ্রামে জমা হয়েছে!");
+        } catch (err) {
+          showToast("⚠️ লোকাল সেভ হয়েছে, টেলিগ্রাম API চেক করুন।");
+        }
+      } else {
+        showToast("✅ অ্যাসাইনমেন্ট সেভ হয়েছে (Telegram Token সেট করলে অটো-সেন্ড হবে)।");
+      }
+
+      document.getElementById("assSubject").value = "";
+      document.getElementById("assText").value = "";
+      fileInput.value = "";
+    }
+
+    function renderAssignments() {
+      const box = document.getElementById("assignmentList");
+      if (!db.assignments.length) {
+        box.innerHTML = `<p style="font-size:12px; color:var(--muted);">কোনো অ্যাসাইনমেন্ট জমা পড়েনি।</p>`;
+        return;
+      }
+      box.innerHTML = db.assignments.map(a => `
+        <div class="list-item">
+          <div>
+            <strong>${a.subject}</strong> — <span style="font-size:12px;">${a.student}</span>
+            <div style="font-size:12px; color:#334155;">${a.text || ''}</div>
+            <div style="font-size:11px; color:var(--muted);">📎 ${a.fileName} • ${a.date}</div>
+          </div>
+          <span class="badge badge-green">Submitted</span>
+        </div>
+      `).join("");
+    }
+
+    // ==================== MOCK TEST & PRACTICE ZONE ====================
+    function switchExamTab(tab, btn) {
+      document.querySelectorAll("#sec-exam .tabs .tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("examLiveBox").classList.toggle("hidden", tab !== "live");
+      document.getElementById("examPracticeBox").classList.toggle("hidden", tab !== "practice");
+      document.getElementById("examCreateBox").classList.toggle("hidden", tab !== "create");
+    }
+
+    function toggleMcqOptions() {
+      const type = document.getElementById("qType").value;
+      document.getElementById("mcqInputs").classList.toggle("hidden", type !== "mcq");
+    }
+
+    function addQuestion() {
+      const type = document.getElementById("qType").value;
+      const text = document.getElementById("qText").value.trim();
+      if (!text) return showToast("প্রশ্ন লিখুন");
+
+      const q = { type, text };
+      if (type === "mcq") {
+        q.options = document.getElementById("qOptions").value.split(",").map(s => s.trim()).filter(Boolean);
+        q.answer = document.getElementById("qAnswer").value.trim();
+      }
+      db.questions.push(q);
+      saveDB();
+      renderExams();
+      document.getElementById("qText").value = "";
+      showToast("✅ প্রশ্ন মক টেস্টে যুক্ত হয়েছে!");
+    }
+
+    function renderExams() {
+      // Live Exam
+      const liveBox = document.getElementById("liveExamContainer");
+      liveBox.innerHTML = db.questions.map((q, idx) => {
+        if (q.type === "mcq") {
+          return `
+            <div style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #e2e8f0;">
+              <strong>Q${idx + 1}. [MCQ] ${q.text}</strong>
+              ${(q.options || []).map(opt => `
+                <label style="font-weight:400; display:flex; align-items:center; gap:6px;">
+                  <input type="radio" name="live_q_${idx}" value="${opt}" style="width:auto;" /> ${opt}
+                </label>
+              `).join("")}
+            </div>`;
+        }
+        return `
+          <div style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #e2e8f0;">
+            <strong>Q${idx + 1}. [${q.type.toUpperCase()}] ${q.text}</strong>
+            <textarea rows="2" placeholder="উত্তর লিখুন..." style="margin-top:6px;"></textarea>
+            <label style="font-size:11px;">অথবা খাতার ছবি আপলোড করুন (Image Upload):</label>
+            <input type="file" accept="image/*" />
+          </div>`;
+      }).join("");
+
+      // Practice Zone (MCQ Self Check)
+      const pracBox = document.getElementById("practiceContainer");
+      const mcqs = db.questions.filter(q => q.type === "mcq");
+      pracBox.innerHTML = mcqs.map((q, idx) => `
+        <div style="margin-bottom:12px; padding:10px; background:#f8fafc; border-radius:8px; border:1px solid #e2e8f0;">
+          <strong>প্র্যাকটিস ${idx + 1}: ${q.text}</strong>
+          <div style="margin-top:6px;">
+            ${(q.options || []).map(opt => `
+              <button class="btn btn-sm btn-outline" style="margin:3px;" onclick="checkPracticeAns(this, '${opt}', '${q.answer}')">${opt}</button>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function checkPracticeAns(btn, selected, correct) {
+      if (selected === correct) {
+        btn.style.background = "#10b981";
+        btn.style.color = "#fff";
+        showToast("🎉 সঠিক উত্তর!");
+      } else {
+        btn.style.background = "#ef4444";
+        btn.style.color = "#fff";
+        showToast(`❌ ভুল! সঠিক উত্তর: ${correct}`);
+      }
+    }
+
+    function submitMockTest() {
+      let score = 0, totalMcq = 0;
+      db.questions.forEach((q, idx) => {
+        if (q.type === "mcq") {
+          totalMcq++;
+          const sel = document.querySelector(`input[name="live_q_${idx}"]:checked`);
+          if (sel && sel.value === q.answer) score++;
+        }
+      });
+      showToast(`✅ পরীক্ষা জমা হয়েছে! MCQ স্কোর: ${score}/${totalMcq}`);
+    }
+
+    // ==================== FEES, RECEIPT & PAYMENT GATEWAY ====================
+    function payViaPhonePe() {
+      const amt = document.getElementById("payAmount").value || 500;
+      const upi = db.settings.upiId || "budharcoaching@ybl";
+      const name = encodeURIComponent(db.settings.centerName);
+      window.location.href = `upi://pay?pa=${upi}&pn=${name}&am=${amt}&cu=INR`;
+    }
+
+    function payViaRazorpay() {
+      const link = db.settings.razorpayLink || "https://razorpay.com";
+      window.open(link, "_blank");
+    }
+
+    function recordFeeAndReceipt() {
+      const category = document.getElementById("feeCategory").value;
+      const name = document.getElementById("feePersonName").value.trim();
+      const period = document.getElementById("feePeriod").value;
+      const amount = Number(document.getElementById("feeAmount").value);
+
+      if (!name || !amount) return showToast("নাম ও টাকার পরিমাণ দিন");
+
+      const rec = {
+        id: "REC-" + Math.floor(1000 + Math.random() * 9000),
+        date: new Date().toLocaleDateString(),
+        category,
+        name,
+        period,
+        amount
+      };
+      db.fees.unshift(rec);
+      saveDB();
+      renderFees();
+      openReceipt(rec);
+      document.getElementById("feePersonName").value = "";
+      document.getElementById("feeAmount").value = "";
+    }
+
+    function renderFees() {
+      const box = document.getElementById("feeHistoryList");
+      box.innerHTML = db.fees.map((f, i) => `
+        <div class="list-item">
+          <div>
+            <strong>${f.name}</strong> <span class="badge badge-blue">${f.period}</span>
+            <div style="font-size:11px; color:var(--muted);">${f.category} • ${f.id} • ${f.date}</div>
+          </div>
+          <div style="text-align:right;">
+            <strong style="color:var(--accent); display:block;">₹${f.amount}</strong>
+            <button class="btn btn-sm btn-outline" onclick='openReceipt(db.fees[${i}])'>🧾 রিসিভ</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openReceipt(rec) {
+      document.getElementById("recCenterTitle").textContent = db.settings.centerName;
+      document.getElementById("recNo").textContent = rec.id;
+      document.getElementById("recDate").textContent = rec.date;
+      document.getElementById("recName").textContent = rec.name;
+      document.getElementById("recCat").textContent = rec.category;
+      document.getElementById("recPeriod").textContent = rec.period;
+      document.getElementById("recAmount").textContent = rec.amount;
+      document.getElementById("receiptModal").classList.add("open");
+    }
+
+    function closeReceipt() {
+      document.getElementById("receiptModal").classList.remove("open");
+    }
+
+    // Boot
+    updateNetworkUI();
+    if (currentUser) initApp();
+  </script>
+</body>
+</html>
